@@ -36,7 +36,7 @@ export function IntroLoader() {
           className="fixed inset-0 z-[10000] h-[100dvh] w-full overflow-hidden flex flex-col items-center justify-center bg-[#000000] px-6 select-none"
           aria-label="Loading Devlytics"
         >
-          {/* Full-screen dynamic electric-blue ambient glow & radial grid (inset-0 avoids mobile-extension positioning shifts) */}
+          {/* Full-screen dynamic electric-blue ambient glow (pure spotless black, no square grid) */}
           <div
             aria-hidden="true"
             suppressHydrationWarning
@@ -44,20 +44,6 @@ export function IntroLoader() {
             style={{
               backgroundImage:
                 "radial-gradient(circle at 50% 48%, rgba(22,139,255,0.24) 0%, rgba(8,126,255,0.08) 32%, transparent 66%)",
-            }}
-          />
-          <div
-            aria-hidden="true"
-            suppressHydrationWarning
-            className="pointer-events-none absolute inset-0 opacity-45"
-            style={{
-              backgroundImage:
-                "linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px)",
-              backgroundSize: "clamp(48px, 6vw, 96px) clamp(48px, 6vw, 96px)",
-              WebkitMaskImage:
-                "radial-gradient(ellipse 75% 75% at 50% 50%, #000 30%, transparent 95%)",
-              maskImage:
-                "radial-gradient(ellipse 75% 75% at 50% 50%, #000 30%, transparent 95%)",
             }}
           />
 
