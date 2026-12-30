@@ -302,43 +302,43 @@ export interface ProcessStep {
 export const PROCESS_STEPS: ProcessStep[] = [
   {
     step: "01",
-    title: "Discover",
-    tagline: "Understand the real business goal.",
+    title: "Discovery",
+    tagline: "Clear scope & estimate",
     description:
-      "We align on your vision, users, constraints, and success criteria—removing ambiguity before a single pixel or line of code is created.",
-    deliverables: ["Project Brief", "Stakeholder Alignment", "Risk & Scope Notes"],
+      "We discuss your idea, goals, timeline, and budget so both sides know exactly what needs to be built.",
+    deliverables: ["Project Brief", "Scope & Timeline", "Clear Estimate"],
   },
   {
     step: "02",
-    title: "Plan",
-    tagline: "Architect for reliability and scale.",
+    title: "Planning",
+    tagline: "Feature list & roadmap",
     description:
-      "We map the technical stack, system architecture, security model, data flows, and realistic milestone roadmap.",
-    deliverables: ["System Architecture", "Milestone Plan", "Tech Stack Spec"],
+      "We map out the pages, key features, technology stack, and step-by-step milestones before development starts.",
+    deliverables: ["Feature Plan", "Tech Stack", "Milestone Schedule"],
   },
   {
     step: "03",
     title: "Design",
-    tagline: "Craft calm, luxury interfaces.",
+    tagline: "Approved UI previews",
     description:
-      "High-clarity wireframes evolve into cohesive design systems, responsive layouts, and restrained motion that elevate your brand.",
-    deliverables: ["UI/UX Direction", "Design System", "Interactive Prototype"],
+      "We design clean, modern screens tailored to your brand so you can review and approve the look early.",
+    deliverables: ["Screen Layouts", "Responsive UI", "Design Approval"],
   },
   {
     step: "04",
-    title: "Develop",
-    tagline: "Build clean, tested production code.",
+    title: "Development",
+    tagline: "Tested staging build",
     description:
-      "Iterative engineering sprints with transparent progress check-ins, type-safe APIs, performance tuning, and security best practices.",
-    deliverables: ["Clean Codebase", "QA & Testing", "Staging Previews"],
+      "We write clean code, test across devices, and share live preview links at every milestone with zero surprises.",
+    deliverables: ["Production Code", "Device QA", "Preview Links"],
   },
   {
     step: "05",
-    title: "Deliver",
-    tagline: "Launch smoothly and support growth.",
+    title: "Launch & Support",
+    tagline: "Live product & handover",
     description:
-      "Production deployment, analytics & SEO verification, documentation handover, and ongoing technical support as your product grows.",
-    deliverables: ["Live Deployment", "Handover Docs", "Post-Launch Support"],
+      "We deploy everything live, verify speed and SEO, hand over full access, and support you after launch.",
+    deliverables: ["Live Deployment", "Full Handover", "Ongoing Support"],
   },
 ];
 

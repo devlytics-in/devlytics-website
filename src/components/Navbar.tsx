@@ -36,6 +36,7 @@ export function Navbar() {
 
   return (
     <header
+      suppressHydrationWarning
       style={scrolled ? { backgroundColor: "var(--bg-header)" } : undefined}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
         scrolled

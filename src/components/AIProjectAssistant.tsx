@@ -92,6 +92,7 @@ export function AIProjectAssistant() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.5 }}
         aria-label="Open Devlytics AI Project Assistant"
+        suppressHydrationWarning
         data-cursor="hover"
         className="fixed bottom-4 right-4 z-[80] inline-flex items-center gap-2 rounded-full px-3.5 py-2.5 card-theme border-[#168BFF]/50 text-theme-main shadow-[0_10px_28px_rgba(22,139,255,0.28)] hover:border-[#168BFF] transition-all"
       >
