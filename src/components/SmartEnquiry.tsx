@@ -2,7 +2,15 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { CheckCircle2, Copy, Mail, Send, Sparkles } from "lucide-react";
+import {
+  CheckCircle2,
+  ChevronDown,
+  Copy,
+  Mail,
+  Send,
+  ShieldCheck,
+  Sparkles,
+} from "lucide-react";
 import { SERVICES, SITE_CONFIG } from "@/lib/site-config";
 
 interface CurrencyOption {
@@ -168,206 +176,269 @@ export function SmartEnquiry({ compact = false }: { compact?: boolean }) {
           </div>
         </motion.div>
       ) : (
-        <form onSubmit={handleSubmit} className="space-y-7">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <span className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#168BFF] mb-2">
-                <Sparkles className="w-3.5 h-3.5" />
-                Smart Project Enquiry
-              </span>
-              <h3 className="font-display text-2xl sm:text-3xl font-semibold text-theme-main">
-                Tell us what you&apos;re building.
-              </h3>
+        <form
+          onSubmit={handleSubmit}
+          className={
+            compact
+              ? "space-y-6"
+              : "grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start"
+          }
+        >
+          {/* Header / Info column: split left rail on full Home page, compact top header on /contact */}
+          {compact ? (
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <span className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#168BFF] mb-2">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  Smart Project Enquiry
+                </span>
+                <h3 className="font-display text-2xl sm:text-3xl font-semibold text-theme-main">
+                  Tell us what you&apos;re building.
+                </h3>
+              </div>
+              <a
+                href={`mailto:${SITE_CONFIG.email}`}
+                className="text-xs font-mono-tech text-theme-muted hover:text-[#168BFF] transition-colors"
+              >
+                {SITE_CONFIG.email}
+              </a>
             </div>
-            <a
-              href={`mailto:${SITE_CONFIG.email}`}
-              className="text-xs font-mono-tech text-theme-muted hover:text-[#168BFF] transition-colors"
-            >
-              {SITE_CONFIG.email}
-            </a>
-          </div>
+          ) : (
+            <div className="lg:col-span-4 space-y-6 lg:pr-6 lg:border-r lg:border-theme">
+              <div className="space-y-3">
+                <span className="inline-flex items-center gap-1.5 font-mono-tech text-[11px] uppercase tracking-[0.2em] text-[#168BFF]">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  Smart Project Enquiry
+                </span>
+                <h3 className="font-display text-2xl sm:text-3xl font-semibold text-theme-main leading-tight">
+                  Tell us what you&apos;re building.
+                </h3>
+                <p className="text-sm text-theme-muted leading-relaxed">
+                  Pick the services you need and share a quick overview. We
+                  review every brief carefully and reply with clear next steps.
+                </p>
+              </div>
 
-          <div className="space-y-3">
-            <label className="block text-xs font-mono-tech uppercase tracking-[0.18em] text-theme-muted">
-              Select Required Services
-            </label>
-            <div className="flex flex-wrap gap-2">
-              {SERVICES.map((s) => {
-                const active = selectedServices.includes(s.title);
-                return (
-                  <button
-                    key={s.id}
-                    type="button"
-                    onClick={() => toggleService(s.title)}
-                    className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all ${
-                      active
-                        ? "bg-[#168BFF] border-[#168BFF] text-white shadow-[0_0_20px_rgba(22,139,255,0.3)]"
-                        : "chip-theme hover:border-[#168BFF]/55 hover:text-[#168BFF]"
-                    }`}
-                  >
-                    {s.title}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+              <a
+                href={`mailto:${SITE_CONFIG.email}`}
+                className="flex items-center gap-3 rounded-2xl chip-theme px-4 py-3.5 hover:border-[#168BFF]/55 transition-colors"
+              >
+                <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#168BFF]/12 text-[#168BFF] shrink-0">
+                  <Mail className="w-4 h-4" />
+                </span>
+                <div className="min-w-0">
+                  <p className="font-mono-tech text-[10px] uppercase tracking-[0.18em] text-theme-muted">
+                    Direct Email
+                  </p>
+                  <p className="text-sm font-medium text-theme-main truncate">
+                    {SITE_CONFIG.email}
+                  </p>
+                </div>
+              </a>
 
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="space-y-1.5">
-              <label className="block text-xs text-theme-muted" htmlFor="enq-name">
-                Your Name *
-              </label>
-              <input
-                id="enq-name"
-                required
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Full name"
-                className="w-full rounded-xl input-theme px-4 py-3 text-sm"
-              />
-            </div>
-            <div className="space-y-1.5">
-              <label className="block text-xs text-theme-muted" htmlFor="enq-email">
-                Work Email *
-              </label>
-              <input
-                id="enq-email"
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@company.com"
-                className="w-full rounded-xl input-theme px-4 py-3 text-sm"
-              />
-            </div>
-            <div className="space-y-1.5">
-              <label className="block text-xs text-theme-muted" htmlFor="enq-company">
-                Company / Brand
-              </label>
-              <input
-                id="enq-company"
-                value={company}
-                onChange={(e) => setCompany(e.target.value)}
-                placeholder="Optional"
-                className="w-full rounded-xl input-theme px-4 py-3 text-sm"
-              />
-            </div>
-          </div>
-
-          {/* Minimal Multi-currency Budget (Default INR ₹ — small top currency pills + direct typed amount only!) */}
-          <div className="space-y-2.5">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <label className="block text-xs text-theme-muted" htmlFor="enq-budget-amount">
-                Estimated Budget
-              </label>
-              <div className="flex flex-wrap items-center gap-1.5">
-                {["INR", "USD", "EUR", "GBP", "OTHER"].map((code) => (
-                  <button
-                    key={code}
-                    type="button"
-                    onClick={() => {
-                      setCurrencyCode(code);
-                      setBudgetAmount("");
-                    }}
-                    className={`px-2.5 py-1 rounded-full text-[11px] font-mono-tech font-medium border transition-all ${
-                      currencyCode === code
-                        ? "bg-[#168BFF] border-[#168BFF] text-white"
-                        : "chip-theme hover:border-[#168BFF]/55"
-                    }`}
-                  >
-                    {code === "OTHER" ? "Other" : code}
-                  </button>
+              <ul className="space-y-3 pt-2 text-sm text-theme-soft">
+                {[
+                  "Direct response from Devlytics",
+                  "Clear milestone-based estimate",
+                  "NDA-ready & strictly confidential",
+                ].map((item) => (
+                  <li key={item} className="flex items-center gap-2.5">
+                    <ShieldCheck className="w-4 h-4 text-[#168BFF] shrink-0" />
+                    <span>{item}</span>
+                  </li>
                 ))}
+              </ul>
+            </div>
+          )}
+
+          {/* Form fields column */}
+          <div className={compact ? "space-y-6" : "lg:col-span-8 space-y-6"}>
+            <div className="space-y-3">
+              <label className="block text-xs font-mono-tech uppercase tracking-[0.18em] text-theme-muted">
+                Select Required Services
+              </label>
+              <div className="flex flex-wrap gap-2">
+                {SERVICES.map((s) => {
+                  const active = selectedServices.includes(s.title);
+                  return (
+                    <button
+                      key={s.id}
+                      type="button"
+                      onClick={() => toggleService(s.title)}
+                      className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all ${
+                        active
+                          ? "bg-[#168BFF] border-[#168BFF] text-white shadow-[0_0_20px_rgba(22,139,255,0.3)]"
+                          : "chip-theme hover:border-[#168BFF]/55 hover:text-[#168BFF]"
+                      }`}
+                    >
+                      {s.title}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
-              {currencyCode === "OTHER" && (
-                <div className="sm:col-span-3">
-                  <input
-                    aria-label="Custom currency code"
-                    value={customCurrency}
-                    onChange={(e) => setCustomCurrency(e.target.value)}
-                    placeholder="e.g. AED / SGD"
-                    maxLength={8}
-                    className="w-full rounded-xl input-theme px-3.5 py-3 text-sm uppercase font-mono-tech"
-                  />
-                </div>
-              )}
-
-              <div className={currencyCode === "OTHER" ? "sm:col-span-9 relative" : "sm:col-span-12 relative"}>
-                {displaySymbol && (
-                  <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-[#168BFF]">
-                    {displaySymbol}
-                  </span>
-                )}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="space-y-1.5">
+                <label className="block text-xs text-theme-muted" htmlFor="enq-name">
+                  Your Name *
+                </label>
                 <input
-                  id="enq-budget-amount"
-                  type="text"
-                  inputMode="numeric"
-                  value={budgetAmount}
-                  onChange={(e) =>
-                    setBudgetAmount(e.target.value.replace(/[^0-9.,]/g, ""))
-                  }
-                  placeholder={activeCurrency.placeholder}
-                  className={`w-full rounded-xl input-theme py-3 pr-4 text-sm ${
-                    displaySymbol
-                      ? displaySymbol.length > 2
-                        ? "pl-14"
-                        : "pl-9"
-                      : "pl-4"
-                  }`}
+                  id="enq-name"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Full name"
+                  className="w-full rounded-xl input-theme px-4 py-3 text-sm"
+                />
+              </div>
+              <div className="space-y-1.5">
+                <label className="block text-xs text-theme-muted" htmlFor="enq-email">
+                  Work Email *
+                </label>
+                <input
+                  id="enq-email"
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@company.com"
+                  className="w-full rounded-xl input-theme px-4 py-3 text-sm"
+                />
+              </div>
+              <div className="space-y-1.5">
+                <label className="block text-xs text-theme-muted" htmlFor="enq-company">
+                  Company / Brand
+                </label>
+                <input
+                  id="enq-company"
+                  value={company}
+                  onChange={(e) => setCompany(e.target.value)}
+                  placeholder="Optional"
+                  className="w-full rounded-xl input-theme px-4 py-3 text-sm"
                 />
               </div>
             </div>
-          </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div className="space-y-1.5 sm:col-span-2">
-              <label className="block text-xs text-theme-muted" htmlFor="enq-timeline">
-                Target Start Timeline
-              </label>
-              <select
-                id="enq-timeline"
-                value={timeline}
-                onChange={(e) => setTimeline(e.target.value)}
-                className="w-full rounded-xl input-theme px-4 py-3 text-sm"
-              >
-                {TIMELINE_OPTIONS.map((t) => (
-                  <option key={t} value={t}>
-                    {t}
-                  </option>
-                ))}
-              </select>
+            {/* Side-by-side Estimated Budget + Target Start Timeline (no stretched bars!) */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
+              {/* Minimal Multi-currency Budget (Default INR ₹ — small top currency pills + direct typed amount only!) */}
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <label className="block text-xs text-theme-muted" htmlFor="enq-budget-amount">
+                    Estimated Budget
+                  </label>
+                  <div className="flex flex-wrap items-center gap-1">
+                    {["INR", "USD", "EUR", "GBP", "OTHER"].map((code) => (
+                      <button
+                        key={code}
+                        type="button"
+                        onClick={() => {
+                          setCurrencyCode(code);
+                          setBudgetAmount("");
+                        }}
+                        className={`px-2 py-0.5 rounded-full text-[10px] font-mono-tech font-medium border transition-all ${
+                          currencyCode === code
+                            ? "bg-[#168BFF] border-[#168BFF] text-white"
+                            : "chip-theme hover:border-[#168BFF]/55"
+                        }`}
+                      >
+                        {code === "OTHER" ? "Other" : code}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="flex gap-2.5">
+                  {currencyCode === "OTHER" && (
+                    <input
+                      aria-label="Custom currency code"
+                      value={customCurrency}
+                      onChange={(e) => setCustomCurrency(e.target.value)}
+                      placeholder="AED / SGD"
+                      maxLength={8}
+                      className="w-28 shrink-0 rounded-xl input-theme px-3 py-3 text-sm uppercase font-mono-tech"
+                    />
+                  )}
+
+                  <div className="relative flex-1 min-w-0">
+                    {displaySymbol && (
+                      <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-[#168BFF]">
+                        {displaySymbol}
+                      </span>
+                    )}
+                    <input
+                      id="enq-budget-amount"
+                      type="text"
+                      inputMode="numeric"
+                      value={budgetAmount}
+                      onChange={(e) =>
+                        setBudgetAmount(e.target.value.replace(/[^0-9.,]/g, ""))
+                      }
+                      placeholder={activeCurrency.placeholder}
+                      className={`w-full rounded-xl input-theme py-3 pr-4 text-sm ${
+                        displaySymbol
+                          ? displaySymbol.length > 2
+                            ? "pl-14"
+                            : "pl-9"
+                          : "pl-4"
+                      }`}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <label className="block text-xs text-theme-muted" htmlFor="enq-timeline">
+                  Target Start Timeline
+                </label>
+                <div className="relative">
+                  <select
+                    id="enq-timeline"
+                    value={timeline}
+                    onChange={(e) => setTimeline(e.target.value)}
+                    className="w-full appearance-none rounded-xl input-theme pl-4 pr-10 py-3 text-sm"
+                  >
+                    {TIMELINE_OPTIONS.map((t) => (
+                      <option key={t} value={t}>
+                        {t}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-theme-muted" />
+                </div>
+              </div>
             </div>
-          </div>
 
-          <div className="space-y-1.5">
-            <label className="block text-xs text-theme-muted" htmlFor="enq-brief">
-              Project Brief *
-            </label>
-            <textarea
-              id="enq-brief"
-              required
-              rows={4}
-              value={brief}
-              onChange={(e) => setBrief(e.target.value)}
-              placeholder="Briefly describe what you want to build, key goals, or any reference links..."
-              className="w-full rounded-xl input-theme px-4 py-3 text-sm resize-none"
-            />
-          </div>
+            <div className="space-y-1.5">
+              <label className="block text-xs text-theme-muted" htmlFor="enq-brief">
+                Project Brief *
+              </label>
+              <textarea
+                id="enq-brief"
+                required
+                rows={4}
+                value={brief}
+                onChange={(e) => setBrief(e.target.value)}
+                placeholder="Briefly describe what you want to build, key goals, or any reference links..."
+                className="w-full rounded-xl input-theme px-4 py-3 text-sm resize-none"
+              />
+            </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-            <p className="text-xs text-theme-muted">
-              NDA-ready &amp; confidential. Direct response from Devlytics.
-            </p>
-            <button
-              type="submit"
-              className="inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-medium bg-gradient-to-r from-[#168BFF] to-[#087EFF] text-white shadow-[0_0_26px_rgba(22,139,255,0.35)] hover:shadow-[0_0_38px_rgba(22,139,255,0.52)] transition-all"
-            >
-              <Send className="w-4 h-4" />
-              Generate &amp; Send Brief
-            </button>
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
+              <p className="text-xs text-theme-muted">
+                {compact
+                  ? "NDA-ready & confidential. Direct response from Devlytics."
+                  : "Formatted cleanly in your browser — review before sending."}
+              </p>
+              <button
+                type="submit"
+                className="inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-medium bg-gradient-to-r from-[#168BFF] to-[#087EFF] text-white shadow-[0_0_26px_rgba(22,139,255,0.35)] hover:shadow-[0_0_38px_rgba(22,139,255,0.52)] transition-all"
+              >
+                <Send className="w-4 h-4" />
+                Generate &amp; Send Brief
+              </button>
+            </div>
           </div>
         </form>
       )}
