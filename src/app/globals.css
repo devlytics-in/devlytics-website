@@ -42,7 +42,7 @@ html[data-theme="light"] {
   --chip-bg: rgba(7, 18, 37, 0.045);
   --chip-border: rgba(7, 18, 37, 0.1);
   --nav-pill-bg: rgba(7, 18, 37, 0.04);
-  --grid-line: rgba(7, 18, 37, 0.045);
+  --grid-line: transparent;
   --orb-opacity: 0.12;
   --accent: #087eff;
   --accent-deep: #0066db;
@@ -157,6 +157,11 @@ textarea {
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 96px 96px;
+}
+
+/* Pure spotless white background in Full White theme (no square grid lines) */
+html[data-theme="light"] .bg-arch-grid {
+  background-image: none;
 }
 
 .text-hero-gradient {
