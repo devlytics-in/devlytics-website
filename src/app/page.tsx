@@ -83,9 +83,9 @@ export default function HomePage() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.28 }}
-            className="mt-6 max-w-3xl text-sm sm:text-lg lg:text-xl text-theme-muted leading-relaxed"
+            className="mt-6 max-w-3xl text-sm sm:text-lg lg:text-xl text-theme-muted leading-relaxed text-balance"
           >
-            {SITE_CONFIG.heroSubtitle}
+            {SITE_CONFIG.heroSubtitle.replace("next-generation", "next\u2011generation")}
           </motion.p>
 
           <motion.div
@@ -130,7 +130,7 @@ export default function HomePage() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.9 }}
-          className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 inline-flex flex-col items-center gap-0.5 text-theme-muted hover:text-[#168BFF] transition-colors"
+          className="absolute bottom-5 left-1/2 -translate-x-1/2 z-10 inline-flex flex-col items-center gap-0.5 text-theme-muted hover:text-[#168BFF] transition-colors"
         >
           <span className="font-mono-tech text-[9px] uppercase tracking-[0.26em]">
             Scroll
