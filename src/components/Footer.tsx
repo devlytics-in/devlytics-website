@@ -105,6 +105,16 @@ export function Footer() {
             <Link href="/terms" className="hover:text-[#168BFF] transition-colors">
               Terms &amp; Conditions
             </Link>
+            {SITE_CONFIG.socials.linkedin && (
+              <a
+                href={SITE_CONFIG.socials.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#168BFF] transition-colors"
+              >
+                LinkedIn
+              </a>
+            )}
             <a
               href={SITE_CONFIG.socials.github}
               target="_blank"

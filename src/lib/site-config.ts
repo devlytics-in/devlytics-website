@@ -15,9 +15,9 @@ export const SITE_CONFIG = {
     "Hello Devlytics! I'd like to discuss a project. Let's connect.",
   domain: "devlytics.in",
   socials: {
-    linkedin: "",
+    linkedin: "https://www.linkedin.com/in/deepakdk1744/",
     instagram: "",
-    github: "https://github.com/devllytics",
+    github: "https://github.com/devlytics-in",
   },
 } as const;
 
